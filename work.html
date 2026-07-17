@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METAUTIX · Work · Our Portfolio</title>
+    <!-- Google Fonts: Space Grotesk + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B0B0F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- GLASS NAVBAR ----- */
+        .navbar {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 1280px;
+            background: rgba(17, 19, 24, 0.5);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 14px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(38, 43, 53, 0.4);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700; font-size: 1.7rem; letter-spacing: -0.5px;
+            color: #FFFFFF; text-decoration: none;
+        }
+        .logo span { color: #4F8CFF; }
+        .nav-links { display: flex; gap: 28px; font-weight: 500; font-size: 0.95rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: #E5E7EB; transition: 0.2s; }
+        .nav-links a:hover { color: #4F8CFF; }
+        .nav-links a.active { color: #4F8CFF; border-bottom: 2px solid #4F8CFF; padding-bottom: 2px; }
+        .nav-cta {
+            background: #4F8CFF; color: #0B0B0F !important;
+            padding: 8px 20px; border-radius: 40px; font-weight: 600;
+            transition: 0.2s; border-bottom: none !important;
+        }
+        .nav-cta:hover { background: #7C3AED; color: white !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: white; border-radius: 4px; }
+
+        /* ----- FLOATING BLOBS ----- */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .blob-1 {
+            width: 550px;
+            height: 550px;
+            background: #4F8CFF;
+            top: -15%;
+            left: -10%;
+            animation: floatBlob 18s infinite alternate ease-in-out;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #7C3AED;
+            bottom: -10%;
+            right: -10%;
+            animation: floatBlob 15s infinite alternate-reverse ease-in-out;
+        }
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: #22C55E;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.06;
+            animation: pulseBlob 12s infinite alternate;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, -60px) scale(1.15); }
+        }
+        @keyframes pulseBlob {
+            0% { opacity: 0.04; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1.5); }
+        }
+
+        /* ----- MOUSE FOLLOWER ----- */
+        .mouse-follower {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #4F8CFF;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: width 0.25s, height 0.25s, background 0.25s;
+        }
+        .mouse-follower.hover {
+            width: 44px;
+            height: 44px;
+            background: #7C3AED;
+        }
+
+        /* ----- WORK HERO ----- */
+        .work-hero {
+            position: relative;
+            z-index: 2;
+            padding: 130px 0 60px;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .work-hero-content {
+            max-width: 800px;
+        }
+
+        .breadcrumb {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4F8CFF;
+            margin-bottom: 16px;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .breadcrumb::before {
+            content: '◆';
+            color: #22C55E;
+        }
+
+        .work-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+        .work-hero h1 .highlight {
+            background: linear-gradient(135deg, #4F8CFF, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .work-hero .sub-headline {
+            font-size: 1.2rem;
+            color: #9CA3AF;
+            max-width: 560px;
+            border-left: 3px solid #4F8CFF;
+            padding-left: 24px;
+        }
+
+        .work-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .work-stats .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .work-stats .stat-item .num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2.4rem;
+            color: #4F8CFF;
+        }
+        .work-stats .stat-item .label {
+            color: #9CA3AF;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ----- FILTER BAR (unique design) ----- */
+        .filter-section {
+            position: relative;
+            z-index: 2;
+            padding: 20px 0 40px;
+            border-bottom: 1px solid #262B35;
+        }
+
+        .filter-wrap {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #9CA3AF;
+            margin-right: 16px;
+        }
+        .filter-btn {
+            padding: 8px 24px;
+            border-radius: 40px;
+            background: rgba(17, 19, 24, 0.5);
+            border: 1px solid #262B35;
+            color: #9CA3AF;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .filter-btn:hover {
+            border-color: #4F8CFF;
+            color: #FFFFFF;
+        }
+        .filter-btn.active {
+            background: #4F8CFF;
+            border-color: #4F8CFF;
+            color: #0B0B0F;
+            font-weight: 600;
+        }
+
+        /* ----- PORTFOLIO GRID (unique masonry-like) ----- */
+        .portfolio-section {
+            position: relative;
+            z-index: 2;
+            padding: 60px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            background: rgba(17, 19, 24, 0.4);
+            border-radius: 28px;
+            padding: 32px 28px;
+            border: 1px solid #262B35;
+            backdrop-filter: blur(4px);
+            transition: 0.4s;
+            cursor: default;
+            overflow: hidden;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4F8CFF, #7C3AED, #22C55E);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .portfolio-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .portfolio-item:hover {
+            border-color: #4F8CFF;
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(79, 140, 255, 0.05);
+        }
+
+        /* unique: floating icon background */
+        .portfolio-item .item-bg-icon {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            opacity: 0.04;
+            pointer-events: none;
+            transform: rotate(-8deg);
+            transition: 0.5s;
+        }
+        .portfolio-item:hover .item-bg-icon {
+            opacity: 0.08;
+            transform: rotate(-2deg) scale(1.1);
+        }
+
+        .portfolio-item .item-icon {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .portfolio-item .item-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4F8CFF;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .portfolio-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .portfolio-item p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .portfolio-item .item-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        .portfolio-item .item-tags span {
+            background: rgba(79, 140, 255, 0.08);
+            color: #9CA3AF;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(79, 140, 255, 0.08);
+            transition: 0.3s;
+        }
+        .portfolio-item:hover .item-tags span {
+            border-color: rgba(79, 140, 255, 0.3);
+            color: #FFFFFF;
+        }
+
+        .portfolio-item .item-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #4F8CFF;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 14px;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        .portfolio-item .item-link:hover {
+            gap: 16px;
+            color: #7C3AED;
+        }
+
+        /* Featured item (spans 2 columns) */
+        .portfolio-item.featured {
+            grid-column: span 2;
+            min-height: 320px;
+            background: linear-gradient(135deg, rgba(17, 19, 24, 0.8), rgba(79, 140, 255, 0.05));
+            border-color: rgba(79, 140, 255, 0.2);
+        }
+        .portfolio-item.featured::before {
+            background: linear-gradient(90deg, #4F8CFF, #7C3AED, #22C55E);
+            height: 4px;
+        }
+        .portfolio-item.featured h3 {
+            font-size: 1.8rem;
+        }
+
+        /* ----- TESTIMONIALS WITH PHOTOS (unique mini section) ----- */
+        .testimonial-mini {
+            position: relative;
+            z-index: 2;
+            padding: 60px 0;
+            border-top: 1px solid #262B35;
+            border-bottom: 1px solid #262B35;
+        }
+
+        .testimonial-mini .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #4F8CFF;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-mini .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+        .testimonial-mini .section-title span {
+            color: #4F8CFF;
+        }
+
+        .testimonial-scroll {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 10px 0 20px;
+            scroll-snap-type: x mandatory;
+        }
+        .testimonial-scroll::-webkit-scrollbar {
+            height: 4px;
+            background: #262B35;
+            border-radius: 12px;
+        }
+        .testimonial-scroll::-webkit-scrollbar-thumb {
+            background: #4F8CFF;
+            border-radius: 12px;
+        }
+
+        .testi-card {
+            min-width: 320px;
+            background: rgba(17, 19, 24, 0.5);
+            padding: 28px 24px;
+            border-radius: 24px;
+            border: 1px solid #262B35;
+            scroll-snap-align: start;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .testi-card:hover {
+            border-color: #4F8CFF;
+            transform: translateY(-4px);
+        }
+        .testi-card .testi-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .testi-card .testi-header img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4F8CFF;
+        }
+        .testi-card .testi-header .testi-name {
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .testi-card .testi-header .testi-role {
+            color: #9CA3AF;
+            font-size: 0.8rem;
+        }
+        .testi-card .testi-text {
+            color: #E5E7EB;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        .testi-card .testi-stars {
+            color: #22C55E;
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        /* ----- FOOTER ----- */
+        .work-footer {
+            position: relative;
+            z-index: 2;
+            padding: 40px 0 30px;
+            border-top: 1px solid #262B35;
+            text-align: center;
+        }
+        .work-footer .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .work-footer .footer-logo span {
+            color: #4F8CFF;
+        }
+        .work-footer p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+        .work-footer .footer-meta {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            color: #9CA3AF;
+            font-size: 0.85rem;
+        }
+        .work-footer .footer-meta a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .work-footer .footer-meta a:hover {
+            color: #4F8CFF;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 1024px) {
+            .work-hero h1 {
+                font-size: 3.4rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .portfolio-item.featured {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .work-hero {
+                padding: 110px 0 40px;
+                min-height: auto;
+            }
+            .work-hero h1 {
+                font-size: 2.6rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .work-stats {
+                gap: 24px;
+            }
+            .work-stats .stat-item .num {
+                font-size: 1.8rem;
+            }
+            .testimonial-mini .section-title {
+                font-size: 2.2rem;
+            }
+            .testi-card {
+                min-width: 280px;
+            }
+            .filter-wrap {
+                gap: 8px;
+            }
+            .filter-btn {
+                padding: 6px 16px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .work-hero h1 {
+                font-size: 2rem;
+            }
+            .work-hero .sub-headline {
+                font-size: 1rem;
+                padding-left: 16px;
+            }
+            .portfolio-item {
+                padding: 24px 20px;
+                min-height: 220px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; }
+            .hamburger { display: flex; }
+            .navbar { padding: 12px 20px; width: 96%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING BLOBS -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- MOUSE FOLLOWER -->
+    <div class="mouse-follower" id="mouseFollower"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">META<span>UTIX</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="work.html" class="active">Work</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-cta">Start Project</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- ===== WORK HERO ===== -->
+    <section class="work-hero">
+        <div class="container">
+            <div class="work-hero-content">
+                <div class="breadcrumb">Work · Portfolio</div>
+                <h1>
+                    Crafting <span class="highlight">Digital</span><br>
+                    <span class="highlight">Excellence</span>
+                </h1>
+                <div class="sub-headline">
+                    A curated selection of projects where we've transformed brands through design, performance, and innovation.
+                </div>
+                <div class="work-stats">
+                    <div class="stat-item">
+                        <span class="num">120+</span>
+                        <span class="label">Projects Delivered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="num">85+</span>
+                        <span class="label">Happy Clients</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="num">24</span>
+                        <span class="label">Awards Won</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="num">98%</span>
+                        <span class="label">Satisfaction Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FILTER BAR ===== -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-wrap">
+                <span class="filter-label">⨠ Filter:</span>
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="performance">Performance</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="strategy">Strategy</button>
+                <button class="filter-btn" data-filter="cgi">CGI/AR</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PORTFOLIO GRID ===== -->
+    <section class="portfolio-section">
+        <div class="container">
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Featured Item -->
+                <div class="portfolio-item featured" data-category="branding strategy">
+                    <span class="item-bg-icon">🏢</span>
+                    <div>
+                        <span class="item-icon">🚀</span>
+                        <div class="item-category">Branding · Strategy</div>
+                        <h3>Utkal Group</h3>
+                        <p>Comprehensive digital transformation across 5 business verticals. Unified brand identity, performance marketing, and web ecosystem.</p>
+                        <div class="item-tags">
+                            <span>Branding</span>
+                            <span>Strategy</span>
+                            <span>Transformation</span>
+                        </div>
+                    </div>
+                    <a href="#" class="item-link">View Project →</a>
+                </div>
+
+                <!-- Regular Items -->
+                <div class="portfolio-item" data-category="branding design">
+                    <span class="item-bg-icon">🏗️</span>
+                    <span class="item-icon">🏗️</span>
+                    <div class="item-category">Branding · Design</div>
+                    <h3>Utkal Fenestration</h3>
+                    <p>Full digital rebrand & performance campaign. Increased leads by 210%.</p>
+                    <div class="item-tags">
+                        <span>Branding</span>
+                        <span>Performance</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+
+                <div class="portfolio-item" data-category="design cgi">
+                    <span class="item-bg-icon">🌆</span>
+                    <span class="item-icon">🌆</span>
+                    <div class="item-category">Design · CGI/AR</div>
+                    <h3>Top Notch Sky Lounge</h3>
+                    <p>Luxury hospitality digital experience with immersive CGI/AR storytelling.</p>
+                    <div class="item-tags">
+                        <span>CGI/AR</span>
+                        <span>Design</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+
+                <div class="portfolio-item" data-category="strategy web">
+                    <span class="item-bg-icon">🏥</span>
+                    <span class="item-icon">🏥</span>
+                    <div class="item-category">Strategy · Web</div>
+                    <h3>Utkal Hospital</h3>
+                    <p>Patient-centric digital ecosystem & social media strategy.</p>
+                    <div class="item-tags">
+                        <span>Strategy</span>
+                        <span>Social</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+
+                <div class="portfolio-item" data-category="branding web">
+                    <span class="item-bg-icon">🎓</span>
+                    <span class="item-icon">🎓</span>
+                    <div class="item-category">Branding · Web</div>
+                    <h3>ODM Public School</h3>
+                    <p>Brand identity, website, and engagement campaign for education.</p>
+                    <div class="item-tags">
+                        <span>Branding</span>
+                        <span>Web</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+
+                <div class="portfolio-item" data-category="design strategy">
+                    <span class="item-bg-icon">✈️</span>
+                    <span class="item-icon">✈️</span>
+                    <div class="item-category">Design · Strategy</div>
+                    <h3>Emirates Sky Lounge</h3>
+                    <p>Premium travel experience design & influencer marketing.</p>
+                    <div class="item-tags">
+                        <span>Influencer</span>
+                        <span>Design</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+
+                <div class="portfolio-item" data-category="performance strategy">
+                    <span class="item-bg-icon">💪</span>
+                    <span class="item-icon">💪</span>
+                    <div class="item-category">Performance · Strategy</div>
+                    <h3>All Time Fitness</h3>
+                    <p>Performance marketing & content creation for fitness brand.</p>
+                    <div class="item-tags">
+                        <span>Performance</span>
+                        <span>Content</span>
+                    </div>
+                    <a href="#" class="item-link">View →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS MINI ===== -->
+    <section class="testimonial-mini">
+        <div class="container">
+            <div class="section-label">⨠ Client Voices</div>
+            <h2 class="section-title">What Our <span>Clients Say</span></h2>
+
+            <div class="testimonial-scroll">
+                <div class="testi-card">
+                    <div class="testi-header">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="client">
+                        <div>
+                            <div class="testi-name">Alex K.</div>
+                            <div class="testi-role">CEO, Utkal Group</div>
+                        </div>
+                    </div>
+                    <div class="testi-text">“METAUTIX skyrocketed our brand presence. Unreal results.”</div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-header">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="client">
+                        <div>
+                            <div class="testi-name">Jamie L.</div>
+                            <div class="testi-role">CMO, Sky Lounge</div>
+                        </div>
+                    </div>
+                    <div class="testi-text">“The design & strategy team is world-class. They truly understand luxury.”</div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-header">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="client">
+                        <div>
+                            <div class="testi-name">Chris D.</div>
+                            <div class="testi-role">Director, All Time Fitness</div>
+                        </div>
+                    </div>
+                    <div class="testi-text">“We saw 3x growth in 6 months. Highly recommend METAUTIX.”</div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-header">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="client">
+                        <div>
+                            <div class="testi-name">Sarah M.</div>
+                            <div class="testi-role">Head of Marketing, ODM</div>
+                        </div>
+                    </div>
+                    <div class="testi-text">“Incredible attention to detail and a true partnership. They delivered beyond expectations.”</div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-header">
+                        <img src="https://randomuser.me/api/portraits/men/91.jpg" alt="client">
+                        <div>
+                            <div class="testi-name">Ravi S.</div>
+                            <div class="testi-role">Founder, TechStart</div>
+                        </div>
+                    </div>
+                    <div class="testi-text">“The CGI/AR work was mind-blowing. Our brand perception completely transformed.”</div>
+                    <div class="testi-stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="work-footer">
+        <div class="container">
+            <div class="footer-logo">META<span>UTIX</span></div>
+            <p>Engineering Growth. Designing Future.</p>
+            <div class="footer-meta">
+                <span>📧 hello@metautix.com</span>
+                <span>📞 +1 (800) 555‑META</span>
+                <span>🌐 Digital · Global</span>
+                <a href="#">Back to Home</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.75rem; opacity: 0.5;">© 2026 METAUTIX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GSAP + INTERACTIONS =====
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // ---- MOUSE FOLLOWER ----
+        const follower = document.getElementById('mouseFollower');
+        document.addEventListener('mousemove', (e) => {
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.portfolio-item, .testi-card, .filter-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => follower.classList.add('hover'));
+            el.addEventListener('mouseleave', () => follower.classList.remove('hover'));
+        });
+
+        // ---- FILTER FUNCTIONALITY ----
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                portfolioItems.forEach(item => {
+                    const categories = item.dataset.category || '';
+                    if (filter === 'all' || categories.includes(filter)) {
+                        gsap.to(item, {
+                            opacity: 1,
+                            scale: 1,
+                            duration: 0.4,
+                            ease: 'power2.out',
+                            display: 'flex'
+                        });
+                    } else {
+                        gsap.to(item, {
+                            opacity: 0,
+                            scale: 0.9,
+                            duration: 0.3,
+                            ease: 'power2.in',
+                            display: 'none'
+                        });
+                    }
+                });
+            });
+        });
+
+        // ---- GSAP: HERO TEXT SPLIT ----
+        const heroH1 = document.querySelector('.work-hero h1');
+        if (heroH1) {
+            const text = heroH1.innerText;
+            heroH1.innerHTML = text.split(' ').map(word =>
+                `<span style="display:inline-block; opacity:0; transform:translateY(40px);">${word}</span>`
+            ).join(' ');
+            gsap.to(heroH1.querySelectorAll('span'), {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                stagger: 0.06,
+                ease: 'power4.out',
+                delay: 0.2
+            });
+        }
+
+        // ---- GSAP: HERO SUBTITLE ----
+        gsap.from('.work-hero .sub-headline', {
+            opacity: 0,
+            x: -30,
+            duration: 0.8,
+            delay: 0.6,
+            ease: 'power3.out'
+        });
+
+        // ---- GSAP: BREADCRUMB ----
+        gsap.from('.breadcrumb', {
+            opacity: 0,
+            y: -10,
+            duration: 0.6,
+            delay: 0.1,
+            ease: 'power2.out'
+        });
+
+        // ---- GSAP: STATS STAGGER ----
+        gsap.from('.work-stats .stat-item', {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            stagger: 0.1,
+            delay: 0.8,
+            ease: 'power3.out'
+        });
+
+        // ---- GSAP: FILTER BUTTONS ----
+        gsap.from('.filter-btn', {
+            scrollTrigger: {
+                trigger: '.filter-section',
+                toggleActions: 'play none none none',
+                start: 'top 90%'
+            },
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+            stagger: 0.05,
+            ease: 'power2.out'
+        });
+
+        // ---- GSAP: PORTFOLIO ITEMS ----
+        gsap.utils.toArray('.portfolio-item').forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    toggleActions: 'play none none none',
+                    start: 'top 88%'
+                },
+                opacity: 0,
+                y: 50,
+                duration: 0.7,
+                delay: i * 0.06,
+                ease: 'power3.out'
+            });
+        });
+
+        // ---- GSAP: TESTIMONIAL CARDS ----
+        gsap.utils.toArray('.testi-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: '.testimonial-scroll',
+                    toggleActions: 'play none none none',
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                x: 30,
+                duration: 0.6,
+                delay: i * 0.08,
+                ease: 'power2.out'
+            });
+        });
+
+        // ---- GSAP: SECTION TITLES ----
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    toggleActions: 'play none none none',
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                y: 20,
+                duration: 0.6,
+                ease: 'power2.out'
+            });
+        });
+
+        // ---- GSAP: SECTION LABELS ----
+        gsap.utils.toArray('.section-label').forEach(label => {
+            gsap.from(label, {
+                scrollTrigger: {
+                    trigger: label,
+                    toggleActions: 'play none none none',
+                    start: 'top 88%'
+                },
+                opacity: 0,
+                x: -20,
+                duration: 0.5,
+                ease: 'power2.out'
+            });
+        });
+
+        console.log('💼 METAUTIX · Work page loaded');
+
+        // HAMBURGER MENU
+        document.getElementById('hamburger').addEventListener('click', () => {
+            const links = document.getElementById('navLinks');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            if (window.innerWidth <= 768) links.style.flexDirection = 'column';
+        });
+    </script>
+</body>
+</html>

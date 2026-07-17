@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METAUTIX · About · Our Journey</title>
+    <!-- Google Fonts: Space Grotesk + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B0B0F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- GLASS NAVBAR ----- */
+        .navbar {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 1280px;
+            background: rgba(17, 19, 24, 0.5);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 14px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(38, 43, 53, 0.4);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+        }
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700; font-size: 1.7rem; letter-spacing: -0.5px;
+            color: #FFFFFF; text-decoration: none;
+        }
+        .logo span { color: #4F8CFF; }
+        .nav-links { display: flex; gap: 28px; font-weight: 500; font-size: 0.95rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: #E5E7EB; transition: 0.2s; }
+        .nav-links a:hover { color: #4F8CFF; }
+        .nav-links a.active { color: #4F8CFF; border-bottom: 2px solid #4F8CFF; padding-bottom: 2px; }
+        .nav-cta {
+            background: #4F8CFF; color: #0B0B0F !important;
+            padding: 8px 20px; border-radius: 40px; font-weight: 600;
+            transition: 0.2s; border-bottom: none !important;
+        }
+        .nav-cta:hover { background: #7C3AED; color: white !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 28px; height: 3px; background: white; border-radius: 4px; }
+
+        /* ----- FLOATING BLOBS ----- */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.2;
+        }
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #4F8CFF;
+            top: -15%;
+            left: -10%;
+            animation: floatBlob 14s infinite alternate ease-in-out;
+        }
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: #7C3AED;
+            bottom: -10%;
+            right: -10%;
+            animation: floatBlob 12s infinite alternate-reverse ease-in-out;
+        }
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #22C55E;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.06;
+            animation: pulseBlob 8s infinite alternate;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -40px) scale(1.1); }
+        }
+        @keyframes pulseBlob {
+            0% { opacity: 0.04; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1.4); }
+        }
+
+        /* ----- MOUSE FOLLOWER (subtle) ----- */
+        .mouse-follower {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #4F8CFF;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: width 0.2s, height 0.2s;
+        }
+        .mouse-follower.hover {
+            width: 32px;
+            height: 32px;
+            background: #7C3AED;
+        }
+
+        /* ----- HERO SECTION (about intro) ----- */
+        .about-hero {
+            position: relative;
+            z-index: 2;
+            padding: 130px 0 60px;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+        }
+
+        .breadcrumb {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #4F8CFF;
+            margin-bottom: 20px;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .breadcrumb::before {
+            content: '◆';
+            color: #22C55E;
+        }
+
+        .about-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+        .about-hero h1 .highlight {
+            background: linear-gradient(135deg, #4F8CFF, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-hero .sub-headline {
+            font-size: 1.3rem;
+            color: #9CA3AF;
+            max-width: 600px;
+            border-left: 3px solid #4F8CFF;
+            padding-left: 24px;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .hero-stats .stat-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #4F8CFF;
+        }
+        .hero-stats .stat-item p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* ----- JOURNEY TIMELINE ----- */
+        .journey-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+            border-top: 1px solid #262B35;
+            border-bottom: 1px solid #262B35;
+        }
+
+        .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #4F8CFF;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 48px;
+        }
+        .section-title span {
+            color: #4F8CFF;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 40px;
+            padding: 28px 32px;
+            background: rgba(17, 19, 24, 0.5);
+            border-radius: 24px;
+            border: 1px solid #262B35;
+            backdrop-filter: blur(8px);
+            transition: 0.3s;
+        }
+        .timeline-item:hover {
+            border-color: #4F8CFF;
+            transform: translateX(8px);
+        }
+
+        .timeline-year {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #4F8CFF;
+            letter-spacing: -1px;
+        }
+        .timeline-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        .timeline-content p {
+            color: #9CA3AF;
+            font-size: 0.95rem;
+        }
+        .timeline-content .milestone-tag {
+            display: inline-block;
+            background: rgba(79, 140, 255, 0.12);
+            color: #4F8CFF;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            border: 1px solid rgba(79, 140, 255, 0.15);
+        }
+
+        /* ----- WORK SHOWCASE (portfolio) ----- */
+        .work-showcase {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .work-card {
+            background: rgba(17, 19, 24, 0.6);
+            padding: 32px 28px;
+            border-radius: 24px;
+            border: 1px solid #262B35;
+            backdrop-filter: blur(4px);
+            transition: 0.4s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #4F8CFF, #7C3AED);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.4s;
+        }
+        .work-card:hover::before {
+            transform: scaleX(1);
+        }
+        .work-card:hover {
+            border-color: #4F8CFF;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+        .work-card .work-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .work-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+        .work-card p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+        .work-card .work-tag {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.08);
+            color: #22C55E;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            border: 1px solid rgba(34, 197, 94, 0.1);
+        }
+
+        /* ----- VALUES / BELIEFS (revisited) ----- */
+        .values-section {
+            position: relative;
+            z-index: 2;
+            padding: 80px 0;
+            border-top: 1px solid #262B35;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .value-card {
+            background: rgba(17, 19, 24, 0.4);
+            padding: 32px 28px;
+            border-radius: 24px;
+            border: 1px solid #262B35;
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+            text-align: center;
+        }
+        .value-card:hover {
+            border-color: #7C3AED;
+            transform: scale(1.02);
+        }
+        .value-card .value-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .value-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+        }
+        .value-card p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* ----- FOOTER (minimal, no nav) ----- */
+        .about-footer {
+            position: relative;
+            z-index: 2;
+            padding: 40px 0 30px;
+            border-top: 1px solid #262B35;
+            text-align: center;
+        }
+        .about-footer .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .about-footer .footer-logo span {
+            color: #4F8CFF;
+        }
+        .about-footer p {
+            color: #9CA3AF;
+            font-size: 0.9rem;
+        }
+        .about-footer .footer-meta {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            color: #9CA3AF;
+            font-size: 0.85rem;
+        }
+        .about-footer .footer-meta a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .about-footer .footer-meta a:hover {
+            color: #4F8CFF;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 1024px) {
+            .about-hero h1 {
+                font-size: 3.2rem;
+            }
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 110px 0 40px;
+                min-height: auto;
+            }
+            .about-hero h1 {
+                font-size: 2.6rem;
+            }
+            .hero-stats {
+                gap: 24px;
+            }
+            .hero-stats .stat-item h3 {
+                font-size: 2rem;
+            }
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 20px;
+            }
+            .timeline-year {
+                font-size: 1.6rem;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .work-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            .about-hero .sub-headline {
+                font-size: 1rem;
+                padding-left: 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; }
+            .hamburger { display: flex; }
+            .navbar { padding: 12px 20px; width: 96%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING BLOBS -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- MOUSE FOLLOWER -->
+    <div class="mouse-follower" id="mouseFollower"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">META<span>UTIX</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-cta">Start Project</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- ===== ABOUT HERO ===== -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <div class="breadcrumb">About · Our Story</div>
+                <h1>
+                    Engineering <span class="highlight">Growth</span><br>
+                    Designing the <span class="highlight">Future</span>
+                </h1>
+                <div class="sub-headline">
+                    METAUTIX is a new-age digital agency built by engineers, designers, and strategists who believe in the intersection of creativity and performance.
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="120">0</h3>
+                        <p>Projects Delivered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="85">0</h3>
+                        <p>Global Clients</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="24">0</h3>
+                        <p>Industry Awards</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="98">0</h3>
+                        <p>% Client Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JOURNEY TIMELINE ===== -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-label">⨠ Our Journey</div>
+            <h2 class="section-title">The <span>METAUTIX</span> Timeline</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <h3>Foundation · The Spark</h3>
+                        <p>METAUTIX was born in a garage studio with a single mission: to merge elite design with data-driven performance. Started with 3 people and a bold vision.</p>
+                        <span class="milestone-tag">🚀 Inception</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-content">
+                        <h3>First Breakthrough · Utkal Group</h3>
+                        <p>Landmark project with Utkal Group — a full-scale digital transformation that put us on the map. 300% increase in digital engagement.</p>
+                        <span class="milestone-tag">🏆 First Major Client</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-content">
+                        <h3>Expansion · Team & Services</h3>
+                        <p>Grew to 25+ specialists across design, development, and performance marketing. Launched our CGI/AR and influencer marketing verticals.</p>
+                        <span class="milestone-tag">🌱 Scaling Up</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h3>Global Recognition · Awards</h3>
+                        <p>Won 24 industry awards for design excellence and performance marketing innovation. Featured in leading tech publications.</p>
+                        <span class="milestone-tag">🏅 Awards & Accolades</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>Innovation Hub · AI & Automation</h3>
+                        <p>Integrated AI-driven analytics and automation into our workflow. Launched proprietary growth engine for real-time campaign optimization.</p>
+                        <span class="milestone-tag">🤖 AI Integration</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content">
+                        <h3>Present · Future-Ready</h3>
+                        <p>Today, METAUTIX is a trusted partner for 85+ brands worldwide. We continue to push boundaries in design, technology, and performance.</p>
+                        <span class="milestone-tag">⚡ Leading the Future</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WORK SHOWCASE ===== -->
+    <section class="work-showcase">
+        <div class="container">
+            <div class="section-label">⨠ Our Work</div>
+            <h2 class="section-title">Selected <span>Projects</span></h2>
+
+            <div class="work-grid">
+                <div class="work-card">
+                    <span class="work-icon">🏗️</span>
+                    <h4>Utkal Fenestration</h4>
+                    <p>Full digital rebrand & performance campaign. Increased leads by 210%.</p>
+                    <span class="work-tag">Branding · Performance</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">🌆</span>
+                    <h4>Top Notch Sky Lounge</h4>
+                    <p>Luxury hospitality digital experience with CGI/AR immersive storytelling.</p>
+                    <span class="work-tag">CGI/AR · Design</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">🏥</span>
+                    <h4>Utkal Hospital</h4>
+                    <p>Patient-centric digital ecosystem & social media strategy.</p>
+                    <span class="work-tag">Strategy · Social</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">🎓</span>
+                    <h4>ODM Public School</h4>
+                    <p>Brand identity, website, and engagement campaign for education.</p>
+                    <span class="work-tag">Branding · Web</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">✈️</span>
+                    <h4>Emirates Sky Lounge</h4>
+                    <p>Premium travel experience design & influencer marketing.</p>
+                    <span class="work-tag">Influencer · Design</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">💪</span>
+                    <h4>All Time Fitness</h4>
+                    <p>Performance marketing & content creation for fitness brand.</p>
+                    <span class="work-tag">Performance · Content</span>
+                </div>
+                <div class="work-card">
+                    <span class="work-icon">🏢</span>
+                    <h4>Utkal Group</h4>
+                    <p>Comprehensive digital transformation across 5 business verticals.</p>
+                    <span class="work-tag">Transformation · Strategy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUES ===== -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-label">⨠ Our Beliefs</div>
+            <h2 class="section-title">What Drives <span>Us</span></h2>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="value-icon">⚡</span>
+                    <h4>Speed & Agility</h4>
+                    <p>We move fast, iterate faster. Our teams are built for rapid execution without compromising quality.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🎯</span>
+                    <h4>Data-Driven Creativity</h4>
+                    <p>Every design decision and strategy is backed by data. We blend intuition with analytics for measurable impact.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🚀</span>
+                    <h4>Ambition & Scale</h4>
+                    <p>We work with brands that want to lead. Our mindset is built for growth, disruption, and market leadership.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🔮</span>
+                    <h4>Future-First Thinking</h4>
+                    <p>We don't just follow trends — we anticipate them. Our solutions are built for tomorrow's landscape.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🤝</span>
+                    <h4>Partnership, Not Vendor</h4>
+                    <p>We become an extension of your team. Your success is our success, and we invest deeply in every relationship.</p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🌍</span>
+                    <h4>Global Perspective</h4>
+                    <p>With clients across continents, we bring diverse insights and a worldwide network to every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="about-footer">
+        <div class="container">
+            <div class="footer-logo">META<span>UTIX</span></div>
+            <p>Engineering Growth. Designing Future.</p>
+            <div class="footer-meta">
+                <span>📧 hello@metautix.com</span>
+                <span>📞 +1 (800) 555‑META</span>
+                <span>📍 Global · Digital</span>
+                <a href="#">Back to Home</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.75rem; opacity: 0.5;">© 2026 METAUTIX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GSAP + INTERACTIONS =====
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // ---- MOUSE FOLLOWER ----
+        const follower = document.getElementById('mouseFollower');
+        document.addEventListener('mousemove', (e) => {
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.work-card, .timeline-item, .value-card').forEach(el => {
+            el.addEventListener('mouseenter', () => follower.classList.add('hover'));
+            el.addEventListener('mouseleave', () => follower.classList.remove('hover'));
+        });
+
+        // ---- COUNTER ANIMATION ----
+        document.querySelectorAll('.counter').forEach(c => {
+            const target = parseInt(c.dataset.target);
+            let current = 0;
+            const increment = Math.ceil(target / 40);
+            const update = () => {
+                current += increment;
+                if (current >= target) { c.innerText = target + '+'; return; }
+                c.innerText = current + '+';
+                requestAnimationFrame(update);
+            };
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) { update(); observer.disconnect(); }
+            }, { threshold: 0.4 });
+            observer.observe(c);
+        });
+
+        // ---- GSAP: HERO TEXT SPLIT ----
+        const heroH1 = document.querySelector('.about-hero h1');
+        if (heroH1) {
+            const text = heroH1.innerText;
+            heroH1.innerHTML = text.split(' ').map(word =>
+                `<span style="display:inline-block; opacity:0; transform:translateY(40px);">${word}</span>`
+            ).join(' ');
+            gsap.to(heroH1.querySelectorAll('span'), {
+                opacity: 1,
+                y: 0,
+                duration: 0.9,
+                stagger: 0.06,
+                ease: 'power4.out',
+                delay: 0.2
+            });
+        }
+
+        // ---- GSAP: HERO SUBTITLE ----
+        gsap.from('.about-hero .sub-headline', {
+            opacity: 0,
+            x: -30,
+            duration: 0.8,
+            delay: 0.6,
+            ease: 'power3.out'
+        });
+
+        // ---- GSAP: BREADCRUMB ----
+        gsap.from('.breadcrumb', {
+            opacity: 0,
+            y: -10,
+            duration: 0.6,
+            delay: 0.1,
+            ease: 'power2.out'
+        });
+
+        // ---- GSAP: STATS STAGGER ----
+        gsap.from('.hero-stats .stat-item', {
+            opacity: 0,
+            y: 20,
+            duration: 0.6,
+            stagger: 0.1,
+            delay: 0.9,
+            ease: 'power3.out'
+        });
+
+        // ---- GSAP: TIMELINE ITEMS ----
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    toggleActions: 'play none none none',
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                x: i % 2 === 0 ? -40 : 40,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+        });
+
+        // ---- GSAP: WORK CARDS ----
+        gsap.utils.toArray('.work-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    toggleActions: 'play none none none',
+                    start: 'top 88%'
+                },
+                opacity: 0,
+                y: 40,
+                duration: 0.7,
+                delay: i * 0.06,
+                ease: 'power3.out'
+            });
+        });
+
+        // ---- GSAP: VALUE CARDS ----
+        gsap.utils.toArray('.value-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    toggleActions: 'play none none none',
+                    start: 'top 90%'
+                },
+                opacity: 0,
+                scale: 0.94,
+                duration: 0.6,
+                delay: i * 0.08,
+                ease: 'power2.out'
+            });
+        });
+
+        // ---- GSAP: SECTION TITLES ----
+        gsap.utils.toArray('.section-title').forEach(title => {
+            gsap.from(title, {
+                scrollTrigger: {
+                    trigger: title,
+                    toggleActions: 'play none none none',
+                    start: 'top 85%'
+                },
+                opacity: 0,
+                y: 20,
+                duration: 0.6,
+                ease: 'power2.out'
+            });
+        });
+
+        // ---- GSAP: SECTION LABELS ----
+        gsap.utils.toArray('.section-label').forEach(label => {
+            gsap.from(label, {
+                scrollTrigger: {
+                    trigger: label,
+                    toggleActions: 'play none none none',
+                    start: 'top 88%'
+                },
+                opacity: 0,
+                x: -20,
+                duration: 0.5,
+                ease: 'power2.out'
+            });
+        });
+
+        console.log('🚀 METAUTIX · About page loaded');
+
+        // HAMBURGER MENU
+        document.getElementById('hamburger').addEventListener('click', () => {
+            const links = document.getElementById('navLinks');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+            if (window.innerWidth <= 768) links.style.flexDirection = 'column';
+        });
+    </script>
+</body>
+</html>
